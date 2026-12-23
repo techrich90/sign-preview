@@ -1,0 +1,21 @@
+{
+  "name": "sign-preview",
+  "version": "0.1.0",
+  "description": "Shows what a Stellar transaction will do before you sign it",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "tsc && esbuild src/page.ts --bundle --minify --format=esm --outfile=public/page.js",
+    "start": "npm run build && esbuild --servedir=public --serve=127.0.0.1:8000",
+    "test": "tsc && node --test \"dist/test/*.test.js\""
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

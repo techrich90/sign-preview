@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>sign-preview</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f8ee; --card: #fff; --text: #0b0d12; --soft: #566072; --line: #d5dacb; --accent: #c8f53c; --warn: #a83200; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0d12; --card: #141821; --text: #f5f7fa; --soft: #a9b3c4; --line: #2a3140; --warn: #ff9f6b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 680px; margin: auto; padding: 48px 20px; }
+  h1 { font-size: clamp(32px, 7vw, 52px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 12px; }
+  p { color: var(--soft); }
+  label { display: block; font-weight: 600; margin: 28px 0 8px; }
+  textarea { width: 100%; height: 120px; padding: 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); color: inherit; font: 14px/1.5 ui-monospace, monospace; }
+  button { margin-top: 10px; padding: 12px 20px; border: 0; border-radius: 99px; background: var(--accent); color: #0b0d12; font: 600 16px system-ui; cursor: pointer; }
+  :focus-visible { outline: 3px solid #4d7cff; outline-offset: 2px; }
+  h2 { margin: 36px 0 12px; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  ol > li { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .warn { border-color: var(--warn); }
+  .warn strong { display: block; color: var(--warn); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
+  dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
+  .error { color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+  <h1>What am I about to sign?</h1>
+  <p>Paste a Stellar transaction to read it in plain English. It stays in this page and is never sent anywhere.</p>
+  <label for="envelope">Transaction envelope (base64 XDR)</label>
+  <textarea id="envelope" spellcheck="false" autocomplete="off"></textarea>
+  <button id="sample" type="button">Try a suspicious example</button>
+  <section id="result" aria-live="polite"></section>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>
